@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 
 const orderSchema = new mongoose.Schema({
-  // Ссылка на другую коллекцию (аналог внешнего ключа)
   pharmacy: { 
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'Pharmacy', 

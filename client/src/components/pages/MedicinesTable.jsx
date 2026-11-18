@@ -17,7 +17,6 @@ export default function MedicinesTable({ data, onEdit, onDelete, isAdmin }) {
   // Определение колонок
   const columns = useMemo(() => {
     const cols = [
-      // Колонка с чекбоксами
       {
         id: 'select',
         header: ({ table }) => (
@@ -48,7 +47,7 @@ export default function MedicinesTable({ data, onEdit, onDelete, isAdmin }) {
           />
         ),
       },
-      { accessorKey: 'name', header: 'Название' }, // Оригинальное название
+      { accessorKey: 'name', header: 'Название' }, 
       { accessorKey: 'manufacturer', header: 'Производитель' },
       {
         accessorKey: 'price',
@@ -63,7 +62,6 @@ export default function MedicinesTable({ data, onEdit, onDelete, isAdmin }) {
         header: 'Действия',
         cell: ({ row }) => (
           <div className="d-flex gap-1">
-            {/* ⚠️ ВАЖНО: используем _id для MongoDB */}
             <Button size="sm" variant="warning" onClick={() => onEdit(row.original)}>✏️</Button>
             <Button size="sm" variant="danger" onClick={() => onDelete(row.original._id, row.original.name)}>🗑️</Button>
           </div>

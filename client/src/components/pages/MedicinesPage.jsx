@@ -31,7 +31,6 @@ function MedicinesPage() {
 
   const [search, setSearch] = useState('');
   
-  // Состояние формы (photoUrl теперь может хранить base64 или путь)
   const [formData, setFormData] = useState({
     name: '',
     manufacturer: '',
@@ -52,7 +51,6 @@ function MedicinesPage() {
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      // Проверяем, что это картинка
       if (!file.type.startsWith('image/')) {
         alert('Пожалуйста, выберите изображение (jpg, png и т.д.)');
         return;
@@ -60,7 +58,6 @@ function MedicinesPage() {
 
       const reader = new FileReader();
       reader.onloadend = () => {
-        // reader.result содержит строку вида "data:image/jpeg;base64,/9j/4AAQ..."
         setFormData({ ...formData, photoUrl: reader.result });
       };
       reader.readAsDataURL(file);
@@ -98,9 +95,6 @@ function MedicinesPage() {
     });
   };
 
-  // ────────────────────────────────────
-  // ЭКСПОРТ
-  // ────────────────────────────────────
   const exportToExcel = () => {
     const data = items.map(m => ({ 'ID': m._id, 'Название': m.name, 'Производитель': m.manufacturer, 'Цена (руб.)': parseFloat(m.price) }));
     data.push({ 'Название': 'ИТОГО:', 'Цена (руб.)': items.reduce((sum, m) => sum + parseFloat(m.price), 0) });
