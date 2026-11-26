@@ -7,13 +7,11 @@ const Purchase = require('./models/Purchase');
 const seed = async () => {
   await mongoose.connect('mongodb://127.0.0.1:27017/pharmacy_db');
   
-  // Очищаем старые данные
   await Pharmacy.deleteMany({});
   await Medicine.deleteMany({});
   await Order.deleteMany({});
   await Purchase.deleteMany({});
 
-  // 10 аптек
   const pharmacies = await Pharmacy.insertMany(
     Array.from({ length: 10 }, (_, i) => ({
       name: `Аптека №${i + 1}`,
@@ -23,7 +21,6 @@ const seed = async () => {
     }))
   );
 
-  // 10 лекарств с реальными названиями и фото
   const medicinesList = [
     { name: 'Аспирин', manufacturer: 'Фармстандарт', price: 11.85, photoUrl: '/photos/medicine1.jpg' },
     { name: 'Анальгин', manufacturer: 'Борисовский завод', price: 22.67, photoUrl: '/photos/medicine2.jpg' },
@@ -39,7 +36,6 @@ const seed = async () => {
 
   const medicines = await Medicine.insertMany(medicinesList);
 
-  // 10 заявок
   const orders = await Order.insertMany(
     Array.from({ length: 10 }, (_, i) => ({
       pharmacy: pharmacies[i % 10]._id,
@@ -48,7 +44,6 @@ const seed = async () => {
     }))
   );
 
-  // 20 закупок
   await Purchase.insertMany(
     Array.from({ length: 20 }, (_, i) => ({
       order: orders[i % 10]._id,
@@ -57,7 +52,7 @@ const seed = async () => {
     }))
   );
 
-  console.log('✅ База заполнена 50 записями (10 аптек + 10 лекарств + 10 заявок + 20 закупок)');
+  console.log('База заполнена 50 записями (10 аптек + 10 лекарств + 10 заявок + 20 закупок)');
   process.exit();
 };
 

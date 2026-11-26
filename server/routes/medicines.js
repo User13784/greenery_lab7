@@ -3,7 +3,6 @@ const router = express.Router();
 const Medicine = require('../models/Medicine');
 const { authenticateToken, authorizeRole } = require('../middleware/auth');
 
-// GET — с пагинацией, сортировкой, фильтром и поиском
 router.get('/', async (req, res) => {
   try {
     const { page = 1, limit = 10, sort = 'name', order = 'asc', search, manufacturer, minPrice } = req.query;
@@ -11,19 +10,16 @@ router.get('/', async (req, res) => {
 
     let query = {};
 
-    // Поиск по нескольким полям (аналог Op.or + Op.like)
     if (search) {
       query.$or = [
-        { name: { $regex: search, $options: 'i' } }, // 'i' = регистронезависимый
+        { name: { $regex: search, $options: 'i' } }, 
         { manufacturer: { $regex: search, $options: 'i' } }
       ];
     }
 
-    // Фильтрация по полям
     if (manufacturer) query.manufacturer = manufacturer;
-    if (minPrice) query.price = { $gte: Number(minPrice) }; // $gte = больше или равно
+    if (minPrice) query.price = { $gte: Number(minPrice) }; 
 
-    // Сортировка: 1 = возрастание, -1 = убывание
     const sortOrder = order === 'desc' ? -1 : 1;
 
     const medicines = await Medicine.find(query)
@@ -44,7 +40,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET по ID
 router.get('/:id', async (req, res) => {
   try {
     const medicine = await Medicine.findById(req.params.id);
@@ -55,7 +50,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// HEAD — проверка существования
 router.head('/:id', async (req, res) => {
   try {
     const medicine = await Medicine.findById(req.params.id);
@@ -65,7 +59,6 @@ router.head('/:id', async (req, res) => {
   }
 });
 
-// POST — создание (только админ)
 router.post('/', authenticateToken, authorizeRole('admin'), async (req, res) => {
   try {
     const medicine = await Medicine.create(req.body);
@@ -75,7 +68,6 @@ router.post('/', authenticateToken, authorizeRole('admin'), async (req, res) => 
   }
 });
 
-// PUT — обновление (только админ)
 router.put('/:id', authenticateToken, authorizeRole('admin'), async (req, res) => {
   try {
     const medicine = await Medicine.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
@@ -86,7 +78,6 @@ router.put('/:id', authenticateToken, authorizeRole('admin'), async (req, res) =
   }
 });
 
-// DELETE — удаление (только админ)
 router.delete('/:id', authenticateToken, authorizeRole('admin'), async (req, res) => {
   try {
     const medicine = await Medicine.findByIdAndDelete(req.params.id);

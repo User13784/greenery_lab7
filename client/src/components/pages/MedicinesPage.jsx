@@ -45,9 +45,7 @@ function MedicinesPage() {
     dispatch(fetchMedicines({ limit: 100, search, sort: 'createdAt', order: 'desc' }));
   }, [dispatch, search]);
 
-  // ────────────────────────────────────
-  // ОБРАБОТКА ЗАГРУЗКИ ФАЙЛА (В BASE64)
-  // ────────────────────────────────────
+
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -64,10 +62,7 @@ function MedicinesPage() {
     }
   };
 
-  // ────────────────────────────────────
-  // ОТПРАВКА ФОРМЫ
-  // ────────────────────────────────────
-  const handleCreate = (e) => {
+   const handleCreate = (e) => {
     e.preventDefault();
     
     if (!formData.name || !formData.manufacturer || !formData.price) {
@@ -124,9 +119,7 @@ function MedicinesPage() {
     doc.save('Отчет_Лекарства.pdf');
   };
 
-  // ────────────────────────────────────
-  // РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ
-  // ────────────────────────────────────
+
   const handleOpenEdit = (item) => {
     setEditingItem(item);
     setEditForm({ name: item.name, manufacturer: item.manufacturer, price: item.price, photoUrl: item.photoUrl });
@@ -179,7 +172,6 @@ function MedicinesPage() {
               <input type="number" className="form-control" placeholder="Цена" value={formData.price} onChange={(e) => setFormData({ ...formData, price: e.target.value })} />
             </div>
 
-            {/* ЗАГРУЗКА ФАЙЛА */}
             <div className="col-md-3">
               <input 
                 type="file" 
@@ -189,7 +181,6 @@ function MedicinesPage() {
               />
             </div>
 
-            {/* ПРЕДПРОСМОТР ФОТО */}
             {formData.photoUrl && (
               <div className="col-md-1">
                 <img 

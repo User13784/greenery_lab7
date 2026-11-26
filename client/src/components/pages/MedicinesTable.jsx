@@ -14,7 +14,6 @@ export default function MedicinesTable({ data, onEdit, onDelete, isAdmin }) {
   const [globalFilter, setGlobalFilter] = useState('');
   const [rowSelection, setRowSelection] = useState({});
 
-  // Определение колонок
   const columns = useMemo(() => {
     const cols = [
       {

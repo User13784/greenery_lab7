@@ -3,10 +3,9 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const User = require('../models/User'); // Теперь модель Mongoose
+const User = require('../models/User'); 
 const { authenticateToken } = require('../middleware/auth');
 
-// POST /register
 router.post('/register', async (req, res) => {
   try {
     const { email, password, role } = req.body;
@@ -23,7 +22,6 @@ router.post('/register', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// POST /login
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -40,7 +38,6 @@ router.post('/login', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// POST /change-password
 router.post('/change-password', authenticateToken, async (req, res) => {
   try {
     const { oldPassword, newPassword } = req.body;
@@ -60,7 +57,6 @@ router.post('/change-password', authenticateToken, async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// POST /forgot-password
 router.post('/forgot-password', async (req, res) => {
   try {
     const { email } = req.body;
@@ -78,7 +74,6 @@ router.post('/forgot-password', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// POST /reset-password
 router.post('/reset-password', async (req, res) => {
   try {
     const { token, newPassword } = req.body;

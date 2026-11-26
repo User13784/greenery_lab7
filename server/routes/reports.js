@@ -9,7 +9,6 @@ router.get('/orders', async (req, res) => {
     const start = new Date(year, 0, 1);
     const end = new Date(year, 11, 31, 23, 59, 59);
 
-    // Находим заявки за нужный год с аптеками
     const orders = await Order.find({ createdDate: { $gte: start, $lte: end } }).populate('pharmacy');
 
     let grandTotal = 0;
@@ -18,7 +17,6 @@ router.get('/orders', async (req, res) => {
     const report = [];
     
     for (let order of orders) {
-      // Для каждой заявки достаем закупки и лекарства
       const purchases = await Purchase.find({ order: order._id }).populate('medicine');
       
       let orderTotal = 0;
@@ -26,7 +24,6 @@ router.get('/orders', async (req, res) => {
       const items = [];
 
       for (let p of purchases) {
-        // Убедимся, что лекарство существует
         if (!p.medicine) continue; 
         
         const price = p.medicine.price;

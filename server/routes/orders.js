@@ -10,7 +10,7 @@ router.get('/', async (req, res) => {
     const sortOrder = order === 'desc' ? -1 : 1;
 
     const orders = await Order.find()
-      .populate('pharmacy') // Заменяет JOIN с Pharmacies
+      .populate('pharmacy')
       .sort({ [sort]: sortOrder })
       .skip(skip)
       .limit(Number(limit));

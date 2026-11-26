@@ -31,7 +31,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET по ID (с подтягиванием связанных заявок)
 router.get('/:id', async (req, res) => {
   try {
     const pharmacy = await Pharmacy.findById(req.params.id);

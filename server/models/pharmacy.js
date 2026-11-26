@@ -9,6 +9,6 @@ const pharmacySchema = new mongoose.Schema({
   address: { type: String, required: true },
   phone: { type: String, required: true },
   photoUrl: { type: String, default: '/photos/pharmacy1.jpg' },
-}, { timestamps: true }); // timestamps добавляет createdAt и updatedAt
+}, { timestamps: true }); 
 
 module.exports = mongoose.model('Pharmacy', pharmacySchema);
