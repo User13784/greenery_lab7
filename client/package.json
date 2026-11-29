@@ -60,17 +60,14 @@
     ]
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^10.6.9",
-    "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-essentials": "^8.6.14",
     "@storybook/addon-interactions": "^8.6.14",
-    "@storybook/addon-onboarding": "^10.6.9",
     "@storybook/addon-webpack5-compiler-swc": "latest",
-    "@storybook/react": "^10.6.9",
-    "@storybook/react-webpack5": "^10.6.9",
+    "@storybook/react": "^8.6.19",
+    "@storybook/react-webpack5": "^8.6.19",
     "ajv": "^8.20.0",
     "eslint-plugin-storybook": "^10.6.9",
     "prop-types": "latest",
-    "storybook": "^10.6.9"
+    "storybook": "^8.6.19"
   }
 }

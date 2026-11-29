@@ -731,3 +731,20 @@ const StyledLab = () => {
 };
 
 export default StyledLab;
+// Добавьте эти экспорты в конец файла, ПЕРЕД export default StyledLab;
+
+export {
+  ScButton,
+  ScInput,
+  ScTextarea,
+  ScBadge,
+  ScMedCard,
+  ScMedIcon,
+  ScMedName,
+  ScMedDesc,
+  ScMedPrice,
+  ScFormCard,
+  ScFormTitle,
+  SuccessMessage,
+  ErrorMessage,
+};
