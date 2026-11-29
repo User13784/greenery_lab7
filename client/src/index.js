@@ -1,23 +1,17 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import './custom-bootstrap.css';
-import './index.css';
-import './i18n/i18n';
-
+// client/src/index.js
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { store } from './app/store';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import './i18n/i18n';
 
-window.store = store;
+// ✅ ДОЛЖЕН БЫТЬ ЭТОТ ИМПОРТ:
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <Provider store={store}>
-      <App />
-    </Provider>
+    <App />
   </React.StrictMode>
 );
 

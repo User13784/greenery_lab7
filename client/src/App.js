@@ -1,10 +1,13 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
+import { Provider } from 'react-redux';
 import { Navbar, Nav, Container, Button, Badge } from 'react-bootstrap';
 
 import Sidebar from './components/layout/Sidebar';
 import Footer from './components/layout/Footer';
 import { ThemeProvider } from './context/ThemeContext';
+
+import store from './app/store';
 
 import HomePage from './components/pages/HomePage';
 import CatalogPage from './components/pages/CatalogPage';
@@ -27,13 +30,12 @@ import ResetPasswordPage from './components/pages/ResetPasswordPage';
 import ChangePasswordPage from './components/pages/ChangePasswordPage';
 
 import DashboardPage from './components/pages/DashboardPage';
+import StyledLab from './components/pages/StyledLab';
 
 import { useAppDispatch, useAppSelector } from './hooks/reduxHooks';
 import { selectCartCount, clearCart } from './features/cart/cartSlice';
 import { clearFavorites } from './features/favorites/favoritesSlice';
 import { logout, selectUser, selectIsAuthenticated, selectIsAdmin } from './features/auth/authSlice';
-
-import './App.css';
 
 function Header() {
   const dispatch = useAppDispatch();
@@ -65,6 +67,7 @@ function Header() {
             <Nav.Link as={Link} to="/purchases">📦 Закупки</Nav.Link>
             <Nav.Link as={Link} to="/reports">📊 Отчёты</Nav.Link>
             <Nav.Link as={Link} to="/dashboard">📈 Дашборд</Nav.Link>
+            <Nav.Link as={Link} to="/styled-lab">🎨 Styled Lab</Nav.Link>
           </Nav>
           <Nav className="align-items-center">
             <Nav.Link as={Link} to="/cart">
@@ -92,42 +95,58 @@ function Header() {
   );
 }
 
+function AppLayout() {
+  const location = useLocation();
+  const isStyledLab = location.pathname === '/styled-lab';
+
+  if (isStyledLab) {
+    return (
+      <Routes>
+        <Route path="/styled-lab" element={<StyledLab />} />
+      </Routes>
+    );
+  }
+
+  return (
+    <div className="app-container d-flex">
+      <Sidebar companyName="Greenery" />
+      <main className="main-content flex-grow-1 p-3">
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage title="Best Furniture For Your Interior" />} />
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/feedback" element={<FeedbackPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/medicines" element={<MedicinesPage />} />
+          <Route path="/pharmacies" element={<PharmaciesPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/purchases" element={<PurchasesPage />} />
+          <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/change-password" element={<ChangePasswordPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+        <Footer />
+      </main>
+    </div>
+  );
+}
+
 function App() {
   return (
-    <ThemeProvider>
-      <Router>
-        <div className="app-container d-flex">
-          <Sidebar companyName="Greenery" />
-          <main className="main-content flex-grow-1 p-3">
-            <Header />
-            <Routes>
-              <Route path="/" element={<HomePage title="Best Furniture For Your Interior" />} />
-              <Route path="/catalog" element={<CatalogPage />} />
-              <Route path="/cart" element={<CartPage />} />
-              <Route path="/favorites" element={<FavoritesPage />} />
-              <Route path="/feedback" element={<FeedbackPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-
-              <Route path="/medicines" element={<MedicinesPage />} />
-              <Route path="/pharmacies" element={<PharmaciesPage />} />
-              <Route path="/orders" element={<OrdersPage />} />
-              <Route path="/purchases" element={<PurchasesPage />} />
-              <Route path="/reports" element={<ReportsPage />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
-
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-              <Route path="/reset-password" element={<ResetPasswordPage />} />
-              <Route path="/change-password" element={<ChangePasswordPage />} />
-
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-            <Footer />
-          </main>
-        </div>
-      </Router>
-    </ThemeProvider>
+    <Provider store={store}>
+      <ThemeProvider>
+        <Router>
+          <AppLayout />
+        </Router>
+      </ThemeProvider>
+    </Provider>
   );
 }
 

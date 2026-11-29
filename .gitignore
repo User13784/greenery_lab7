@@ -30,3 +30,5 @@ client/build/
 .vscode/
 .idea/
 *.swp
+*storybook.log
+storybook-static
