@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/ui/Input.jsx
 import styled, { css } from 'styled-components';
 
 export const Input = styled.input.attrs(({ type = 'text' }) => ({ type }))`

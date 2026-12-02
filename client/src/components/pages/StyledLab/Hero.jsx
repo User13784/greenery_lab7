@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/Hero.jsx
 import styled from 'styled-components';
 import { fadeInUp } from '../../../styles/scGlobal';
 import { media } from '../../../styles/scMedia';

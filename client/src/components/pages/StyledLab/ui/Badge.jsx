@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/ui/Badge.jsx
 import styled from 'styled-components';
 
 export const Badge = styled.span.attrs({ role: 'status' })`

@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/ui/Card.jsx
 import styled, { css } from 'styled-components';
 
 export const Card = styled.div`

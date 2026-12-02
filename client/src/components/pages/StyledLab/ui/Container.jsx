@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/ui/Container.jsx
 import styled from 'styled-components';
 import { media } from '../../../../styles/scMedia';
 

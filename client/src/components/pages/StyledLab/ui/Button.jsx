@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/ui/Button.jsx
 import styled, { css, keyframes } from 'styled-components';
 
 const spin = keyframes`to { transform: rotate(360deg); }`;

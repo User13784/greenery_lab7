@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/ui/Text.jsx
 import styled from 'styled-components';
 
 export const Text = styled.p`

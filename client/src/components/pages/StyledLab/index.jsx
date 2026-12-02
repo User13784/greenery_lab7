@@ -1,4 +1,3 @@
-// client/src/components/pages/StyledLab/index.jsx
 import React, { useState, useMemo, useEffect } from 'react';
 import { ThemeProvider, styled, keyframes, createGlobalStyle } from 'styled-components';
 
@@ -12,7 +11,6 @@ import {
   spin,
 } from '../../../styles/scGlobal';
 
-// ====== АНИМАЦИИ ======
 const slideIn = keyframes`
   from { transform: translateX(-100%); }
   to   { transform: translateX(0); }
@@ -28,7 +26,6 @@ const fadeIn = keyframes`
   to   { opacity: 1; }
 `;
 
-// ====== SIDEBAR ======
 const ScSidebar = styled.aside`
   position: fixed;
   top: 0;
@@ -100,7 +97,6 @@ const ScNavIcon = styled.span`
   font-size: 1.2rem;
 `;
 
-// ====== OVERLAY ======
 const ScOverlay = styled.div`
   display: none;
   position: fixed;
@@ -117,7 +113,6 @@ const ScOverlay = styled.div`
   }
 `;
 
-// ====== HEADER ======
 const ScHeader = styled.header`
   display: flex;
   justify-content: space-between;
@@ -157,7 +152,6 @@ const ScHeaderActions = styled.div`
   align-items: center;
 `;
 
-// ====== БУРГЕР-КНОПКА ======
 const ScBurgerBtn = styled.button.attrs({ type: 'button', 'aria-label': 'Меню' })`
   display: none;
   align-items: center;
@@ -205,7 +199,6 @@ const ScThemeBtn = styled.button.attrs({ type: 'button' })`
   }
 `;
 
-// ====== MAIN ======
 const ScMain = styled.main`
   flex: 1;
   padding: ${({ theme }) => theme.spacingLg};
@@ -219,7 +212,6 @@ const ScMain = styled.main`
   }
 `;
 
-// ====== HERO ======
 const ScHero = styled.section`
   background: ${({ theme }) => theme.colors.gradient};
   color: #fff;
@@ -263,7 +255,6 @@ const ScHero = styled.section`
   }
 `;
 
-// ====== GRID ======
 const ScGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
@@ -343,7 +334,6 @@ const ScBadge = styled.span.attrs({ role: 'status' })`
   margin-bottom: ${({ theme }) => theme.spacingSm};
 `;
 
-// ====== ФОРМА ======
 const ScFormCard = styled.div`
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
@@ -477,7 +467,6 @@ const ErrorMessage = styled.p`
   margin-bottom: ${({ theme }) => theme.spacingMd};
 `;
 
-// ====== FOOTER ======
 const ScFooter = styled.footer`
   margin-top: ${({ theme }) => theme.spacingXl};
   padding: ${({ theme }) => theme.spacingLg};
@@ -489,7 +478,6 @@ const ScFooter = styled.footer`
   font-size: ${({ theme }) => theme.fontSizeSm};
 `;
 
-// ====== ДАННЫЕ ======
 const categories = [
   { path: '/', label: 'Главная', icon: '🏠' },
   { path: '/catalog', label: 'Каталог', icon: '📋' },
@@ -552,7 +540,6 @@ const medicines = [
   },
 ];
 
-// ====== ГЛАВНЫЙ КОМПОНЕНТ ======
 const StyledLab = () => {
   const [mode, setMode] = useState(
     () => localStorage.getItem('sc-lab-theme') || 'light',
@@ -731,7 +718,6 @@ const StyledLab = () => {
 };
 
 export default StyledLab;
-// Добавьте эти экспорты в конец файла, ПЕРЕД export default StyledLab;
 
 export {
   ScButton,
